@@ -68,6 +68,34 @@ function getEasternGameMonthDay(game: BrowserGame) {
   return Number.isFinite(month) && Number.isFinite(day) ? { month, day } : null;
 }
 
+const FAMILY_SOCCER_EVENT_FILTERS = new Set([
+  "efl-trophy",
+  "carabao-cup",
+  "champions-league",
+  "europa-league",
+  "conference-league",
+  "fa-cup",
+]);
+
+const FAMILY_SOCCER_CLUBS = [
+  "arsenal",
+  "aston villa",
+  "liverpool",
+  "afc wimbledon",
+];
+
+function isFamilySoccerClubGame(game: BrowserGame) {
+  const normalize = (name: string) =>
+    name.toLowerCase().replace(/\b(women|wfc|fc|football club)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  const home = normalize(game.home);
+  const away = normalize(game.away);
+  return FAMILY_SOCCER_CLUBS.some((club) => {
+    const normalizedClub = normalize(club);
+    return home === normalizedClub || away === normalizedClub ||
+      home.startsWith(`${normalizedClub} `) || away.startsWith(`${normalizedClub} `);
+  });
+}
+
 function isCollegeFootballPostseasonWindow(game: BrowserGame) {
   if (game.sport !== "College Football") return false;
   const localDate = getEasternGameMonthDay(game);
@@ -8656,7 +8684,9 @@ export default function Home() {
                         const matchesEvent = matchesEventGame(event.id, game);
                         const upcoming = !game.startsAt ||
                           new Date(game.startsAt).getTime() > (currentTime ?? Date.now());
-                        return matchesEvent && upcoming;
+                        return matchesEvent && upcoming &&
+                          (!FAMILY_SOCCER_EVENT_FILTERS.has(event.id) ||
+                            isFamilySoccerClubGame(game));
                       })
                       .sort(
                         (a, b) =>

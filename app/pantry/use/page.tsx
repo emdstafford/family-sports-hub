@@ -1,8 +1,5 @@
-import PantryQuickUse from "@/components/pantry-quick-use";
+import { redirect } from "next/navigation";
 
-export const instant = false;
-
-export default async function PantryQuickUsePage({ searchParams }: { searchParams: Promise<{ item?: string }> }) {
-  const params = await searchParams;
-  return <PantryQuickUse itemId={params.item ?? ""} />;
+export default function PantryQuickUsePage() {
+  redirect("/");
 }

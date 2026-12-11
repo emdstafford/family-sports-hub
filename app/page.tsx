@@ -75,6 +75,8 @@ const FAMILY_SOCCER_EVENT_FILTERS = new Set([
   "europa-league",
   "conference-league",
   "fa-cup",
+  "womens-champions-league",
+  "subway-players-cup",
 ]);
 
 const FAMILY_SOCCER_CLUBS = [

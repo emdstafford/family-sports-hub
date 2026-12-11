@@ -131,8 +131,9 @@ function matchesEventGame(eventId: string, game: BrowserGame) {
     const teams = `${game.home} ${game.away}`.toLowerCase();
     const armyNavy = teams.includes("army") && teams.includes("navy");
     return game.sport === "College Football" && !armyNavy &&
+      !isCollegeFootballPlayoffGame(game) &&
       (/(bowl)/.test(competition + " " + notes) ||
-        (isCollegeFootballPostseasonWindow(game) && !isCollegeFootballPlayoffGame(game)));
+        isCollegeFootballPostseasonWindow(game));
   }
   if (eventId === "college-football-playoff") {
     return isCollegeFootballPlayoffGame(game);

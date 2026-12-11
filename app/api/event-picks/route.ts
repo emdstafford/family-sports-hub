@@ -4,6 +4,8 @@ import { NextRequest, NextResponse } from "next/server";
 const bucket = "fambam-event-picks";
 const validEvents = new Set([
   "mlb-playoffs-world-series",
+  "bowl-pickem",
+  "college-football-playoff",
   "fa-cup",
   "carabao-cup",
   "champions-league",

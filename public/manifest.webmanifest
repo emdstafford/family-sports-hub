@@ -1,7 +1,7 @@
 {
-  "name": "FamBam Hub",
-  "short_name": "FamBam",
-  "description": "Our family, all in one place: plans, pets, sports, and memories.",
+  "name": "FamBam Sports",
+  "short_name": "FamBam Sports",
+  "description": "Family sports picks, challenges, standings, and game-day fun for the FamBam.",
   "id": "/",
   "start_url": "/",
   "display": "standalone",
@@ -10,22 +10,14 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/api/brand-icon?size=192&v=sl-a3",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "/api/brand-icon?size=512&v=sl-a3",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/fambam-hub-icon.svg?v=sl-a3",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }

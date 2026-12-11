@@ -56,12 +56,24 @@ const EVENT_GAME_MATCHES: Record<string, string[]> = {
   "fa-cup": ["fa cup"],
 };
 
+function getEasternGameMonthDay(game: BrowserGame) {
+  if (!game.startsAt) return null;
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(new Date(game.startsAt));
+  const month = Number(parts.find((part) => part.type === "month")?.value) - 1;
+  const day = Number(parts.find((part) => part.type === "day")?.value);
+  return Number.isFinite(month) && Number.isFinite(day) ? { month, day } : null;
+}
+
 function isCollegeFootballPostseasonWindow(game: BrowserGame) {
-  if (game.sport !== "College Football" || !game.startsAt) return false;
-  const date = new Date(game.startsAt);
-  const month = date.getUTCMonth();
-  const day = date.getUTCDate();
-  return (month === 11 && day >= 15) || (month === 0 && day <= 25);
+  if (game.sport !== "College Football") return false;
+  const localDate = getEasternGameMonthDay(game);
+  if (!localDate) return false;
+  return (localDate.month === 11 && localDate.day >= 15) ||
+    (localDate.month === 0 && localDate.day <= 25);
 }
 
 function isCollegeFootballPlayoffGame(game: BrowserGame) {
@@ -71,9 +83,9 @@ function isCollegeFootballPlayoffGame(game: BrowserGame) {
   const details = `${competition} ${notes}`;
   if (/(college football playoff|\bcfp\b|national championship)/.test(details)) return true;
 
-  const date = game.startsAt ? new Date(game.startsAt) : null;
-  const month = date?.getUTCMonth();
-  const day = date?.getUTCDate();
+  const localDate = getEasternGameMonthDay(game);
+  const month = localDate?.month;
+  const day = localDate?.day;
   const teams = `${game.home} ${game.away}`.toLowerCase();
   const firstRoundPairs = [
     ["boise state", "texas"],

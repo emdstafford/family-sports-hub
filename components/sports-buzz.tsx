@@ -80,7 +80,7 @@ export default function SportsBuzz() {
     <div className="mt-4 rounded-2xl border border-slate-200 bg-[#f7f9fd] p-4">
       <h3 className="text-lg font-black text-[#06284a]">🗞️ Latest family sports headlines</h3>
       <p className="mt-1 text-xs text-slate-500">Only major wins, upsets, dramatic finishes, and big cup stories. Up to four headlines, refreshed every 15 minutes while open. Tap to read the original reporting.</p>
-      {news.some(story => majorNews.test(story.title)) ? <div className="mt-3 space-y-3">{news.filter(story => majorNews.test(story.title)).sort((a,b) => headlineScore(b) - headlineScore(a) || Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 4).map(story => <article key={story.link + story.topic} className="rounded-xl bg-white p-3 shadow-sm">
+      {news.some(story => majorNews.test(story.title)) ? <div className="mt-3 space-y-3">{news.filter(story => majorNews.test(story.title)).sort((a,b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0) || headlineScore(b) - headlineScore(a)).slice(0, 4).map(story => <article key={story.link + story.topic} className="rounded-xl bg-white p-3 shadow-sm">
         <div className="text-xs font-black text-[#84651a]">{story.topic} · {story.source}</div>
         <a href={story.link} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm font-bold text-[#06284a] underline decoration-slate-300 underline-offset-2">{story.title}</a>
         <p className="mt-1 text-xs text-slate-500">{new Date(story.publishedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</p>

@@ -9072,10 +9072,14 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-{!realGames.some((game) =>
-                  matchesEventGame("mlb-playoffs-world-series", game) &&
-                  (!game.startsAt || new Date(game.startsAt).getTime() >= (currentTime ?? Date.now()))
-                ) &&
+{!["9", "10"].includes(new Intl.DateTimeFormat("en-US", {
+                  timeZone: "America/New_York",
+                  month: "numeric",
+                }).format(new Date(currentTime ?? Date.now()))) &&
+                  !realGames.some((game) =>
+                    matchesEventGame("mlb-playoffs-world-series", game) &&
+                    (!game.startsAt || new Date(game.startsAt).getTime() >= (currentTime ?? Date.now()))
+                  ) &&
                   !hiddenEventIds.includes("mlb-playoffs-world-series") &&
                   matchesEventSport("Baseball") && (
                     <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">

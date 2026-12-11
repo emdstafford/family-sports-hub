@@ -31,7 +31,7 @@ export async function POST() {
     const { data: competition, error: competitionError } = await supabase.from("competitions").select("id,sport_id").eq("name", "NCAA Football").single();
     if (competitionError || !competition) return NextResponse.json({ error: "Could not find NCAA Football competition.", details: competitionError?.message }, { status: 500 });
     const competitionId = competition.id as string; const sportId = competition.sport_id as string; const now = new Date();
-    const dates: Date[] = []; for (let offset = -1; offset <= 7; offset += 1) dates.push(new Date(now.getTime() + offset * 86_400_000));
+    const dates: Date[] = []; for (let offset = -1; offset <= 8; offset += 1) dates.push(new Date(now.getTime() + offset * 86_400_000));
     const boards = await Promise.all(dates.map((date) => fetchFbsScoreboard(date)));
     const eventMap = new Map<string, EspnEvent>(); for (const board of boards) for (const event of board.events ?? []) eventMap.set(String(event.id), event);
     const events = [...eventMap.values()];

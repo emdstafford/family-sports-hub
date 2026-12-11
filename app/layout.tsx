@@ -11,14 +11,15 @@ const defaultUrl = process.env.VERCEL_URL
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
   title: {
-    default: "FamBam Hub",
-    template: "%s | FamBam Hub",
+    default: "FamBam Sports",
+    template: "%s | FamBam Sports",
   },
-  description: "Our family, all in one place: plans, pets, sports, and memories.",
-  applicationName: "FamBam Hub",
+  description:
+    "Family sports picks, challenges, standings, and game-day fun for the FamBam.",
+  applicationName: "FamBam Sports",
   appleWebApp: {
     capable: true,
-    title: "FamBam Hub",
+    title: "FamBam Sports",
     statusBarStyle: "default",
   },
   formatDetection: {
@@ -28,24 +29,19 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/fambam-hub-icon.svg?v=sl-a3",
-        sizes: "any",
-        type: "image/svg+xml",
-      },
-      {
-        url: "/api/brand-icon?size=192&v=sl-a3",
+        url: "/icon-192.png",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        url: "/api/brand-icon?size=512&v=sl-a3",
+        url: "/icon-512.png",
         sizes: "512x512",
         type: "image/png",
       },
     ],
     apple: [
       {
-        url: "/api/brand-icon?size=180&v=sl-a3",
+        url: "/apple-touch-icon.png",
         sizes: "180x180",
         type: "image/png",
       },

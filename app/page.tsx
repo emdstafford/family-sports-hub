@@ -7765,7 +7765,7 @@ export default function Home() {
 
               {(
                 (label === "Sports"
-                  ? ["Sports", "Challenge", "Events", "Locker Room", "Trophy Room"].includes(activeSection)
+                  ? ["Sports", "Sports Buzz", "Challenge", "Events", "Locker Room", "Trophy Room"].includes(activeSection)
                   : activeSection === label)
               ) && (
                 <span className="absolute bottom-0 h-0.5 w-10 rounded-full bg-[#f3c64f]" />

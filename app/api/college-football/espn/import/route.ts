@@ -31,8 +31,36 @@ export async function POST() {
     const { data: competition, error: competitionError } = await supabase.from("competitions").select("id,sport_id").eq("name", "NCAA Football").single();
     if (competitionError || !competition) return NextResponse.json({ error: "Could not find NCAA Football competition.", details: competitionError?.message }, { status: 500 });
     const competitionId = competition.id as string; const sportId = competition.sport_id as string; const now = new Date();
-    const dates: Date[] = []; for (let offset = -1; offset <= 8; offset += 1) dates.push(new Date(now.getTime() + offset * 86_400_000));
-    const boards = await Promise.all(dates.map((date) => fetchFbsScoreboard(date)));
+    const easternParts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+    }).formatToParts(now);
+    const easternValue = (type: string) =>
+      Number(easternParts.find((part) => part.type === type)?.value);
+    const easternYear = easternValue("year");
+    const easternMonth = easternValue("month");
+    const easternDay = easternValue("day");
+    const postseasonWindow = easternMonth === 12 || (easternMonth === 1 && easternDay <= 25);
+    const postseasonFinalDate = easternMonth === 12
+      ? Date.UTC(easternYear + 1, 0, 25)
+      : Date.UTC(easternYear, 0, 25);
+    const easternToday = Date.UTC(easternYear, easternMonth - 1, easternDay);
+    const lookAheadDays = postseasonWindow
+      ? Math.max(8, Math.ceil((postseasonFinalDate - easternToday) / 86_400_000))
+      : 8;
+    const dates: Date[] = [];
+    for (let offset = -1; offset <= lookAheadDays; offset += 1) {
+      dates.push(new Date(now.getTime() + offset * 86_400_000));
+    }
+    const boards: EspnScoreboard[] = [];
+    for (let index = 0; index < dates.length; index += 8) {
+      const batch = await Promise.all(
+        dates.slice(index, index + 8).map((date) => fetchFbsScoreboard(date)),
+      );
+      boards.push(...batch);
+    }
     const eventMap = new Map<string, EspnEvent>(); for (const board of boards) for (const event of board.events ?? []) eventMap.set(String(event.id), event);
     const events = [...eventMap.values()];
     if (!events.length) return NextResponse.json({ error: "ESPN returned no FBS games; existing Challenge data was left untouched." }, { status: 502 });
